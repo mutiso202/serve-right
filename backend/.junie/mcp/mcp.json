@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "/Users/rhodah/.config/herd-lite/bin/php",
+            "args": [
+                "/Users/rhodah/PhpstormProjects/ServeRight/frontend/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
