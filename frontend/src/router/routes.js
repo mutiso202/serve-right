@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router'
 import NotFound from '../pages/NotFound'
 import App from '../App'
+import Dashboard from '../components/Dashboard'
 
 const router = createBrowserRouter([
   {
@@ -10,6 +11,10 @@ const router = createBrowserRouter([
   {
     path: '/notfound',
     element: <NotFound />,
+  },
+  {
+    path: '/dashboard',
+    element: <Dashboard />,
   },
 ])
 

@@ -7,7 +7,6 @@ import {
   TransitionChild,
 } from '@headlessui/react'
 import { XMarkIcon } from '@heroicons/react/24/outline'
-import logo from '../logo.svg'
 
 function classNames(...classes) {
   return classes.filter(Boolean).join(' ')
@@ -30,13 +29,13 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen, navigation }) {
         <div className="fixed inset-0 flex">
           <DialogPanel
             transition
-            className="relative mr-16 flex w-full max-w-xs flex-1 transform transition duration-300 ease-in-out                     
-  data-closed:-translate-x-full"
+            className="relative mr-16 flex w-full max-w-xs flex-1 transform transition duration-300 ease-in-out
+    data-closed:-translate-x-full"
           >
             <TransitionChild>
               <div
-                className="absolute top-0 left-full flex w-16 justify-center pt-5 duration-300 ease-in-out                       
-  data-closed:opacity-0"
+                className="absolute top-0 left-full flex w-16 justify-center pt-5 duration-300 ease-in-out
+    data-closed:opacity-0"
               >
                 <button
                   type="button"
@@ -51,12 +50,9 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen, navigation }) {
 
             {/* Sidebar component */}
             <div className="relative flex grow flex-col gap-y-5 overflow-y-auto bg-gray-900 px-6 pb-4 ring-1 ring-white/10">
+              {/* Logo section - Simple text */}
               <div className="relative flex h-16 shrink-0 items-center">
-                <img
-                  alt="Your Company"
-                  src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
-                  className="h-8 w-auto"
-                />
+                <h1 className="text-2xl font-bold text-white">ServeRight</h1>
               </div>
               <nav className="relative flex flex-1 flex-col">
                 <ul role="list" className="flex flex-1 flex-col gap-y-7">
@@ -87,12 +83,12 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen, navigation }) {
                   <li className="mt-auto">
                     <a
                       href="#"
-                      className="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm/6 font-semibold text-gray-400 hover:bg-white/5     
-  hover:text-white"
+                      className="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm/6 font-semibold text-gray-400 hover:bg-white/5
+    hover:text-white"
                     >
                       <span
-                        className="flex size-8 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-white       
-  text-sm font-semibold"
+                        className="flex size-8 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-white
+    text-sm font-semibold"
                       >
                         S
                       </span>
@@ -114,8 +110,9 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen, navigation }) {
       {/* Static sidebar for desktop */}
       <div className="hidden bg-gray-900 ring-1 ring-white/10 lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col">
         <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-black/10 px-6 pb-4">
+          {/* Logo section - Simple text */}
           <div className="flex h-16 shrink-0 items-center">
-            <img alt="Your Company" src={logo} className="h-8 w-auto" />
+            <h1 className="text-2xl font-bold text-white">ServeRight</h1>
           </div>
           <nav className="flex flex-1 flex-col">
             <ul role="list" className="flex flex-1 flex-col gap-y-7">
@@ -146,12 +143,12 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen, navigation }) {
               <li className="mt-auto">
                 <a
                   href="#"
-                  className="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm/6 font-semibold text-gray-400 hover:bg-white/5         
-  hover:text-white"
+                  className="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm/6 font-semibold text-gray-400 hover:bg-white/5
+    hover:text-white"
                 >
                   <span
-                    className="flex size-8 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-white text-sm   
-  font-semibold"
+                    className="flex size-8 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-white text-sm
+    font-semibold"
                   >
                     R
                   </span>

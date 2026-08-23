@@ -1,17 +1,21 @@
 'use client'
 
 import { useState } from 'react'
+import { XMarkIcon, ArrowUturnLeftIcon } from '@heroicons/react/24/outline'
 import AddCustomerModal from './AddCustomerModal'
-import Toast from './Toast'
 
-// Helper function: Calculate waiting time in minutes
+{
+  /* Helper: Calculate waiting time in minutes */
+}
 function calculateWaitingMinutes(arrivalTime, currentTime = new Date()) {
   const arrival = new Date(arrivalTime)
   const diffMs = currentTime - arrival
-  return Math.floor(diffMs / 60000) // Convert milliseconds to minutes
+  return Math.floor(diffMs / 60000)
 }
 
-// Helper function: Format waiting time for display
+{
+  /* Helper: Format waiting time for display */
+}
 function formatWaitingTime(minutes) {
   if (minutes < 60) {
     return `${minutes} min`
@@ -21,32 +25,31 @@ function formatWaitingTime(minutes) {
   return mins > 0 ? `${hours} hr ${mins} min` : `${hours} hr`
 }
 
-// Helper function: Calculate effective priority based on waiting time
+{
+  /* Helper: Calculate effective priority */
+}
 function calculateEffectivePriority(originalPriority, waitingMinutes) {
-  // Rule: Original priority escalates based on waiting time
-
   if (originalPriority === 'Emergency') {
-    return 'Emergency' // Always Emergency
+    return 'Emergency'
   }
 
   if (originalPriority === 'Priority') {
-    // Priority escalates to Emergency after 45 minutes
     return waitingMinutes >= 45 ? 'Emergency' : 'Priority'
   }
 
   if (originalPriority === 'Normal') {
-    // Normal escalates to Priority after 60 min, Emergency after 90 min
     if (waitingMinutes >= 90) return 'Emergency'
     if (waitingMinutes >= 60) return 'Priority'
     return 'Normal'
   }
 
-  return originalPriority // Fallback
+  return originalPriority
 }
 
-// Helper function: Calculate queue positions automatically
+{
+  /* Helper: Calculate queue positions */
+}
 function calculateQueuePositions(customers, currentTime) {
-  // First, enrich all customers with calculated values
   const enrichedCustomers = customers.map((customer) => {
     const waitingMinutes = calculateWaitingMinutes(
       customer.arrivalTime,
@@ -66,37 +69,29 @@ function calculateQueuePositions(customers, currentTime) {
     }
   })
 
-  // Filter only "Waiting" customers
   const waitingCustomers = enrichedCustomers.filter(
     (c) => c.status === 'Waiting'
   )
 
-  // Sort by queue rules
   const sortedQueue = waitingCustomers.sort((a, b) => {
-    // Priority order mapping
     const priorityOrder = { Emergency: 3, Priority: 2, Normal: 1 }
 
-    // Rule 1: Sort by effective priority (higher priority first)
     const priorityDiff =
       priorityOrder[b.effectivePriority] - priorityOrder[a.effectivePriority]
     if (priorityDiff !== 0) return priorityDiff
 
-    // Rule 2: Sort by arrival time (earlier first)
     const arrivalDiff =
       new Date(a.arrivalTime).getTime() - new Date(b.arrivalTime).getTime()
     if (arrivalDiff !== 0) return arrivalDiff
 
-    // Rule 3: Sort by ID (record creation order)
     return a.id - b.id
   })
 
-  // Assign queue positions
   const queueWithPositions = sortedQueue.map((customer, index) => ({
     ...customer,
     position: index + 1,
   }))
 
-  // Include non-waiting customers without positions
   const nonWaitingCustomers = enrichedCustomers
     .filter((c) => c.status !== 'Waiting')
     .map((c) => ({ ...c, position: null }))
@@ -104,6 +99,9 @@ function calculateQueuePositions(customers, currentTime) {
   return [...queueWithPositions, ...nonWaitingCustomers]
 }
 
+{
+  /* Queue data */
+}
 const queueData = [
   {
     id: 1,
@@ -163,63 +161,29 @@ const queueData = [
   },
 ]
 
-export default function QueueTable() {
-  // Set a fixed current time for testing (11:15 AM as per assessment)
+export default function QueueTable({ isModalOpen, setIsModalOpen }) {
   const currentTime = new Date('2026-08-19T11:15:00')
 
-  // Modal state
-  const [isModalOpen, setIsModalOpen] = useState(false)
-
-  // Toast notification state
-  const [toast, setToast] = useState(null)
-
-  // Handle adding new customer
   const handleAddCustomer = (newCustomer) => {
     const customerWithId = {
       ...newCustomer,
       id: queueData.length + 1,
     }
 
-    // TODO: Add to queueData via API (Task #13)
     console.log('New customer:', customerWithId)
-
-    // Show success toast
-    setToast({
-      message: `${newCustomer.customerName} has been added to the queue`,
-      type: 'success',
-    })
-
     setIsModalOpen(false)
   }
 
-  // Calculate queue positions automatically
   const enrichedData = calculateQueuePositions(queueData, currentTime)
 
   return (
     <div className="px-4 sm:px-6 lg:px-8">
-      {/* Toast notification */}
-      {toast && (
-        <Toast
-          message={toast.message}
-          type={toast.type}
-          onClose={() => setToast(null)}
-        />
-      )}
-
+      {/* Table header with Add Customer button */}
       <div className="sm:flex sm:items-center">
         <div className="sm:flex-auto">
-          <div className="flex items-center gap-3">
-            <h1 className="text-base font-semibold text-gray-900">
-              Waiting Queue
-            </h1>
-            <span
-              className="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-sm font-medium text-gray-600 ring-1
-    ring-inset ring-gray-500/10"
-            >
-              {enrichedData.filter((c) => c.status === 'Waiting').length}{' '}
-              customers
-            </span>
-          </div>
+          <h1 className="text-base font-semibold text-gray-900">
+            Waiting Queue
+          </h1>
           <p className="mt-2 text-sm text-gray-700">
             A list of all customers in the waiting queue
           </p>
@@ -235,6 +199,7 @@ export default function QueueTable() {
           </button>
         </div>
       </div>
+
       <div className="mt-8 flow-root">
         <div className="-mx-4 -my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
           <div className="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
@@ -301,17 +266,8 @@ export default function QueueTable() {
                     className={item.position === 1 ? 'bg-green-50/30' : ''}
                   >
                     <td className="py-4 pr-3 pl-4 text-sm font-medium whitespace-nowrap text-gray-900 sm:pl-0">
-                      <div className="flex items-center gap-2">
-                        <span>{item.position || '-'}</span>
-                        {item.position === 1 && (
-                          <span
-                            className="inline-flex items-center rounded-md bg-green-50 px-2 py-1 text-xs font-medium
-    text-green-700 ring-1 ring-inset ring-green-600/20"
-                          >
-                            Next
-                          </span>
-                        )}
-                      </div>
+                      {/* Position only - no badge */}
+                      <span>{item.position || '-'}</span>
                     </td>
                     <td className="px-3 py-4 text-sm whitespace-nowrap text-gray-500">
                       {item.customerName}
@@ -369,10 +325,10 @@ export default function QueueTable() {
                             Serve
                           </button>
                           <button
-                            className="rounded-md bg-red-600 px-3 py-1.5 text-sm font-semibold text-white shadow-xs
-    hover:bg-red-500"
+                            title="Cancel"
+                            className="rounded-md bg-red-600 p-1.5 text-white shadow-xs hover:bg-red-500"
                           >
-                            Cancel
+                            <XMarkIcon className="h-5 w-5" />
                           </button>
                         </div>
                       )}
@@ -386,10 +342,10 @@ export default function QueueTable() {
                             Complete
                           </button>
                           <button
-                            className="rounded-md bg-yellow-600 px-3 py-1.5 text-sm font-semibold text-white shadow-xs
-    hover:bg-yellow-500"
+                            title="Return to Queue"
+                            className="rounded-md bg-yellow-600 p-1.5 text-white shadow-xs hover:bg-yellow-500"
                           >
-                            Return to Queue
+                            <ArrowUturnLeftIcon className="h-5 w-5" />
                           </button>
                         </div>
                       )}
@@ -409,6 +365,7 @@ export default function QueueTable() {
         </div>
       </div>
 
+      {/* Add Customer Modal */}
       <AddCustomerModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
