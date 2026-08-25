@@ -8,10 +8,9 @@ import {
   DialogTitle,
 } from '@headlessui/react'
 import { XMarkIcon } from '@heroicons/react/24/outline'
-import Toast from './Toast'
+import CustomerRepository from '../repositories/CustomerRepository'
 
 export default function AddCustomerModal({ isOpen, onClose, onSubmit }) {
-  // Form state
   const [formData, setFormData] = useState({
     customerName: '',
     serviceRequired: '',
@@ -19,20 +18,15 @@ export default function AddCustomerModal({ isOpen, onClose, onSubmit }) {
     arrivalTime: new Date().toISOString().slice(0, 16),
   })
 
-  // Error state
   const [error, setError] = useState(null)
 
-  // Handle form input changes
   const handleInputChange = (e) => {
     const { name, value } = e.target
     setFormData((prev) => ({ ...prev, [name]: value }))
-    // Clear error when user starts typing
     if (error) setError(null)
   }
 
-  // Validate form
   const validateForm = () => {
-    // Check customer name
     if (!formData.customerName.trim()) {
       setError('Customer name is required')
       return false
@@ -43,13 +37,11 @@ export default function AddCustomerModal({ isOpen, onClose, onSubmit }) {
       return false
     }
 
-    // Check service required
     if (!formData.serviceRequired.trim()) {
       setError('Service required is required')
       return false
     }
 
-    // Check arrival time is not in the future
     const arrivalDate = new Date(formData.arrivalTime)
     const now = new Date()
     if (arrivalDate > now) {
@@ -57,7 +49,6 @@ export default function AddCustomerModal({ isOpen, onClose, onSubmit }) {
       return false
     }
 
-    // Check arrival time is not too far in the past (e.g., more than 24 hours)
     const dayAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000)
     if (arrivalDate < dayAgo) {
       setError('Arrival time cannot be more than 24 hours in the past')
@@ -67,40 +58,39 @@ export default function AddCustomerModal({ isOpen, onClose, onSubmit }) {
     return true
   }
 
-  // Handle form submit
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
 
-    // Validate form
     if (!validateForm()) {
       return
     }
 
-    // Create new customer object
-    const newCustomer = {
-      customerName: formData.customerName.trim(),
-      serviceRequired: formData.serviceRequired.trim(),
-      arrivalTime: formData.arrivalTime + ':00', // Add seconds
-      originalPriority: formData.originalPriority,
-      status: 'Waiting',
+    try {
+      await CustomerRepository.create({
+        customerName: formData.customerName.trim(),
+        serviceRequired: formData.serviceRequired.trim(),
+        arrivalTime: formData.arrivalTime + ':00',
+        originalPriority: formData.originalPriority,
+      })
+
+      setFormData({
+        customerName: '',
+        serviceRequired: '',
+        originalPriority: 'Normal',
+        arrivalTime: new Date().toISOString().slice(0, 16),
+      })
+
+      setError(null)
+      onClose()
+
+      if (onSubmit) {
+        onSubmit()
+      }
+    } catch (err) {
+      setError(err.message)
     }
-
-    // Call parent's submit handler
-    onSubmit(newCustomer)
-
-    // Reset form
-    setFormData({
-      customerName: '',
-      serviceRequired: '',
-      originalPriority: 'Normal',
-      arrivalTime: new Date().toISOString().slice(0, 16),
-    })
-
-    // Clear any errors
-    setError(null)
   }
 
-  // Handle close
   const handleClose = () => {
     setError(null)
     onClose()
@@ -113,8 +103,8 @@ export default function AddCustomerModal({ isOpen, onClose, onSubmit }) {
       <div className="fixed inset-0 z-10 overflow-y-auto">
         <div className="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
           <DialogPanel
-            className="relative transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl
-    transition-all sm:my-8 sm:w-full sm:max-w-lg sm:p-6"
+            className="relative transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all
+  sm:my-8 sm:w-full sm:max-w-lg sm:p-6"
           >
             <div className="absolute right-0 top-0 pr-4 pt-4">
               <button
@@ -132,7 +122,6 @@ export default function AddCustomerModal({ isOpen, onClose, onSubmit }) {
                   Add New Customer
                 </DialogTitle>
 
-                {/* Error display */}
                 {error && (
                   <div className="mt-4 rounded-md bg-red-50 border border-red-200 p-3">
                     <p className="text-sm text-red-800">{error}</p>
@@ -140,7 +129,6 @@ export default function AddCustomerModal({ isOpen, onClose, onSubmit }) {
                 )}
 
                 <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-                  {/* Customer Name */}
                   <div>
                     <label
                       htmlFor="customerName"
@@ -155,12 +143,11 @@ export default function AddCustomerModal({ isOpen, onClose, onSubmit }) {
                       required
                       value={formData.customerName}
                       onChange={handleInputChange}
-                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500
-    focus:ring-indigo-500 sm:text-sm px-3 py-2 border"
+                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500
+  sm:text-sm px-3 py-2 border"
                     />
                   </div>
 
-                  {/* Service Required */}
                   <div>
                     <label
                       htmlFor="serviceRequired"
@@ -175,12 +162,11 @@ export default function AddCustomerModal({ isOpen, onClose, onSubmit }) {
                       required
                       value={formData.serviceRequired}
                       onChange={handleInputChange}
-                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500
-    focus:ring-indigo-500 sm:text-sm px-3 py-2 border"
+                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500
+  sm:text-sm px-3 py-2 border"
                     />
                   </div>
 
-                  {/* Original Priority */}
                   <div>
                     <label
                       htmlFor="originalPriority"
@@ -194,8 +180,8 @@ export default function AddCustomerModal({ isOpen, onClose, onSubmit }) {
                       required
                       value={formData.originalPriority}
                       onChange={handleInputChange}
-                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500
-    focus:ring-indigo-500 sm:text-sm px-3 py-2 border"
+                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500
+  sm:text-sm px-3 py-2 border"
                     >
                       <option value="Normal">Normal</option>
                       <option value="Priority">Priority</option>
@@ -203,7 +189,6 @@ export default function AddCustomerModal({ isOpen, onClose, onSubmit }) {
                     </select>
                   </div>
 
-                  {/* Arrival Time */}
                   <div>
                     <label
                       htmlFor="arrivalTime"
@@ -218,25 +203,24 @@ export default function AddCustomerModal({ isOpen, onClose, onSubmit }) {
                       required
                       value={formData.arrivalTime}
                       onChange={handleInputChange}
-                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500
-    focus:ring-indigo-500 sm:text-sm px-3 py-2 border"
+                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500
+  sm:text-sm px-3 py-2 border"
                     />
                   </div>
 
-                  {/* Buttons */}
                   <div className="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse gap-3">
                     <button
                       type="submit"
-                      className="inline-flex w-full justify-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold
-    text-white shadow-sm hover:bg-indigo-500 sm:w-auto"
+                      className="inline-flex w-full justify-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white
+  shadow-sm hover:bg-indigo-500 sm:w-auto"
                     >
                       Add Customer
                     </button>
                     <button
                       type="button"
                       onClick={handleClose}
-                      className="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold
-    text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto"
+                      className="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900
+  shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto"
                     >
                       Cancel
                     </button>
