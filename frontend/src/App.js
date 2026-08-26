@@ -12,7 +12,7 @@ function App() {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [queueData, setQueueData] = useState([])
   const [loading, setLoading] = useState(true)
-  const [activeView, setActiveView] = useState('Dashboard')
+  const [activeView, setActiveView] = useState('Queue')
 
   const navigation = [
     {

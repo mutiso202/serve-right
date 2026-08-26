@@ -103,8 +103,8 @@ export default function AddCustomerModal({ isOpen, onClose, onSubmit }) {
       <div className="fixed inset-0 z-10 overflow-y-auto">
         <div className="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
           <DialogPanel
-            className="relative transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all
-  sm:my-8 sm:w-full sm:max-w-lg sm:p-6"
+            className="relative transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all sm:my-8 sm:w-full
+  sm:max-w-lg sm:p-6"
           >
             <div className="absolute right-0 top-0 pr-4 pt-4">
               <button
@@ -143,8 +143,8 @@ export default function AddCustomerModal({ isOpen, onClose, onSubmit }) {
                       required
                       value={formData.customerName}
                       onChange={handleInputChange}
-                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500
-  sm:text-sm px-3 py-2 border"
+                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm
+  px-3 py-2 border"
                     />
                   </div>
 
@@ -155,16 +155,23 @@ export default function AddCustomerModal({ isOpen, onClose, onSubmit }) {
                     >
                       Service Required *
                     </label>
-                    <input
-                      type="text"
+                    <select
                       name="serviceRequired"
                       id="serviceRequired"
                       required
                       value={formData.serviceRequired}
                       onChange={handleInputChange}
-                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500
-  sm:text-sm px-3 py-2 border"
-                    />
+                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm
+  px-3 py-2 border"
+                    >
+                      <option value="">Select a service...</option>
+                      <option value="Consultation">Consultation</option>
+                      <option value="Check-up">Check-up</option>
+                      <option value="Treatment">Treatment</option>
+                      <option value="Emergency Care">Emergency Care</option>
+                      <option value="Follow-up">Follow-up</option>
+                      <option value="Routine">Routine</option>
+                    </select>
                   </div>
 
                   <div>
@@ -180,8 +187,8 @@ export default function AddCustomerModal({ isOpen, onClose, onSubmit }) {
                       required
                       value={formData.originalPriority}
                       onChange={handleInputChange}
-                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500
-  sm:text-sm px-3 py-2 border"
+                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm
+  px-3 py-2 border"
                     >
                       <option value="Normal">Normal</option>
                       <option value="Priority">Priority</option>
@@ -203,24 +210,24 @@ export default function AddCustomerModal({ isOpen, onClose, onSubmit }) {
                       required
                       value={formData.arrivalTime}
                       onChange={handleInputChange}
-                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500
-  sm:text-sm px-3 py-2 border"
+                      className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm
+  px-3 py-2 border"
                     />
                   </div>
 
                   <div className="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse gap-3">
                     <button
                       type="submit"
-                      className="inline-flex w-full justify-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white
-  shadow-sm hover:bg-indigo-500 sm:w-auto"
+                      className="inline-flex w-full justify-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm
+  hover:bg-indigo-500 sm:w-auto"
                     >
                       Add Customer
                     </button>
                     <button
                       type="button"
                       onClick={handleClose}
-                      className="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900
-  shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto"
+                      className="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm
+  ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto"
                     >
                       Cancel
                     </button>

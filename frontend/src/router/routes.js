@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router'
 import NotFound from '../pages/NotFound'
 import App from '../App'
 import Dashboard from '../components/Dashboard'
+import QueueTable from '../components/QueueTable'
 
 const router = createBrowserRouter([
   {
@@ -15,7 +16,7 @@ const router = createBrowserRouter([
   {
     path: '/dashboard',
     element: <Dashboard />,
-  },
+  }
 ])
 
 export default router
